@@ -27,34 +27,37 @@ const emit = defineEmits<{ confirm: []; cancel: [] }>()
 }
 .dialog {
   background: #fff;
-  border-radius: 8px;
-  padding: 2rem;
-  min-width: 300px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  border: 1px solid #777;
+  padding: 3rem 2rem 2rem;
+  min-width: 450px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  text-align: center;
 }
 .message {
-  margin: 0 0 1.5rem;
-  font-size: 1rem;
+  margin: 0 0 2.5rem;
+  font-size: 1.1rem;
 }
 .actions {
   display: flex;
-  gap: 0.75rem;
-  justify-content: flex-end;
+  gap: 1rem;
+  justify-content: center;
 }
 .btn-confirm {
-  padding: 0.5rem 1.25rem;
-  background: #ef4444;
+  padding: 0.5rem 1.5rem;
+  background: #007bff;
   color: #fff;
-  border: none;
+  border: 1px solid #007bff;
   border-radius: 4px;
   cursor: pointer;
+  font-size: 1rem;
 }
 .btn-cancel {
-  padding: 0.5rem 1.25rem;
-  background: #e5e7eb;
-  color: #374151;
-  border: none;
+  padding: 0.5rem 1.5rem;
+  background: #e30a17;
+  color: #fff;
+  border: 2px solid #00a651;
   border-radius: 4px;
   cursor: pointer;
+  font-size: 1rem;
 }
 </style>

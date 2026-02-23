@@ -21,18 +21,20 @@ onMounted(() => fetchAll())
 </script>
 
 <template>
-  <div class="app">
-    <h1 class="title">Barcode Tracking System</h1>
+  <div class="app-container">
+    <div class="app">
+      <div class="app-content">
+        <ProductForm :error="formError" :loading="loading" @add="addProduct" />
+        <ProductTable :products="products" @delete="deleteProduct" />
 
-    <ProductForm :error="formError" :loading="loading" @add="addProduct" />
-    <ProductTable :products="products" @delete="deleteProduct" />
-
-    <ConfirmDialog
-      v-if="deleteTarget"
-      :message="`ลบสินค้า '${deleteTarget?.code}' ใช่หรือไม่?`"
-      @confirm="confirmDelete"
-      @cancel="cancelDelete"
-    />
+        <ConfirmDialog
+          v-if="deleteTarget"
+          :message="`ต้องการลบข้อมูล รหัสสินค้า ${deleteTarget?.code} หรือไม่ ?`"
+          @confirm="confirmDelete"
+          @cancel="cancelDelete"
+        />
+      </div>
+    </div>
   </div>
 </template>
 
@@ -44,18 +46,21 @@ onMounted(() => fetchAll())
 }
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  background: #f9fafb;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #e2e2e2;
   color: #111827;
 }
-.app {
-  max-width: 900px;
-  margin: 2rem auto;
-  padding: 0 1rem;
+.app-container {
+  padding: 2rem;
 }
-.title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: 1.5rem;
+.app {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: #fff;
+  border: 2px solid #555;
+  border-top: 20px solid #00a651;
+}
+.app-content {
+  padding: 2rem;
 }
 </style>

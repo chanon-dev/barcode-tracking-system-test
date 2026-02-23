@@ -1,0 +1,29 @@
+@host = http://localhost:5062
+
+###
+# Health Check (Optional, if you have one)
+# GET {{host}}/health
+
+###
+# Get All Products
+GET {{host}}/api/products
+Accept: application/json
+
+###
+# Add Product
+POST {{host}}/api/products
+Content-Type: application/json
+Accept: application/json
+
+{
+  "productCode": "TEST-1234-ABCD-5678"
+}
+
+###
+# Delete Product - Specify the actual ID after POST
+DELETE {{host}}/api/products/3
+Accept: application/json
+
+###
+# View API Documentation with Scalar (Use this URL in a browser)
+# GET {{host}}/scalar/v1

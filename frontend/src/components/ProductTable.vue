@@ -16,26 +16,24 @@ function renderBarcode(el: Element | null, code: string) {
   <table class="product-table">
     <thead>
       <tr>
-        <th>#</th>
-        <th>Code</th>
-        <th>Barcode</th>
-        <th>Created At</th>
-        <th></th>
+        <th style="width: 5%">Id</th>
+        <th style="width: 25%">รหัสสินค้า (16 หลัก)</th>
+        <th style="width: 60%">บาร์โค้ดสินค้า</th>
+        <th style="width: 10%">Action</th>
       </tr>
     </thead>
     <tbody>
       <tr v-if="products.length === 0">
-        <td colspan="5" class="empty">No products yet.</td>
+        <td colspan="4" class="empty">No products yet.</td>
       </tr>
       <tr v-for="(p, i) in products" :key="p.id">
         <td>{{ i + 1 }}</td>
         <td class="code-cell">{{ p.code }}</td>
-        <td>
+        <td class="barcode-cell">
           <svg :ref="(el) => renderBarcode(el as Element, p.code)" />
         </td>
-        <td>{{ new Date(p.createdAt).toLocaleString() }}</td>
         <td>
-          <button class="del-btn" @click="emit('delete', p)">Delete</button>
+          <button class="del-btn" @click="emit('delete', p)">ลบ</button>
         </td>
       </tr>
     </tbody>
@@ -50,16 +48,23 @@ function renderBarcode(el: Element | null, code: string) {
 }
 .product-table th,
 .product-table td {
-  padding: 0.6rem 0.75rem;
-  border: 1px solid #e5e7eb;
-  text-align: left;
+  padding: 0.8rem 0.5rem;
+  border: 1px solid #777;
+  text-align: center;
+  vertical-align: middle;
 }
 .product-table thead {
-  background: #f3f4f6;
+  background: #0eb1f0;
+  color: #000;
 }
 .code-cell {
-  font-family: monospace;
-  font-weight: 600;
+  font-family: inherit;
+  font-weight: 500;
+}
+.barcode-cell svg {
+  height: 40px;
+  width: auto;
+  max-width: 100%;
 }
 .empty {
   text-align: center;
@@ -67,15 +72,15 @@ function renderBarcode(el: Element | null, code: string) {
   padding: 1.5rem;
 }
 .del-btn {
-  padding: 0.3rem 0.75rem;
-  background: #ef4444;
+  padding: 0.4rem 1.25rem;
+  background: #e30a17;
   color: #fff;
   border: none;
   border-radius: 4px;
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
 }
 .del-btn:hover {
-  background: #dc2626;
+  background: #c10813;
 }
 </style>

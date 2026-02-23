@@ -2,10 +2,13 @@ import { ref } from 'vue'
 import { useProductStore } from '@/stores/productStore'
 import type { Product } from '@/types/product'
 
+import { storeToRefs } from 'pinia'
+
 const CODE_PATTERN = /^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/
 
 export function useProducts() {
   const store = useProductStore()
+  const { products, loading } = storeToRefs(store)
   const formError = ref<string | null>(null)
   const deleteTarget = ref<Product | null>(null)
 
@@ -43,8 +46,8 @@ export function useProducts() {
   }
 
   return {
-    products: store.products,
-    loading: store.loading,
+    products,
+    loading,
     formError,
     deleteTarget,
     fetchAll: store.fetchAll,

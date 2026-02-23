@@ -7,13 +7,12 @@ COPY src/BarcodeTracking.API/BarcodeTracking.API.csproj src/BarcodeTracking.API/
 COPY src/BarcodeTracking.Application/BarcodeTracking.Application.csproj src/BarcodeTracking.Application/
 COPY src/BarcodeTracking.Domain/BarcodeTracking.Domain.csproj src/BarcodeTracking.Domain/
 COPY src/BarcodeTracking.Infrastructure/BarcodeTracking.Infrastructure.csproj src/BarcodeTracking.Infrastructure/
-RUN dotnet restore
+RUN dotnet restore src/BarcodeTracking.API/BarcodeTracking.API.csproj
 
 COPY src/ src/
 RUN dotnet publish src/BarcodeTracking.API/BarcodeTracking.API.csproj \
     -c Release \
-    -o /app/publish \
-    --no-restore
+    -o /app/publish
 
 # Runtime stage
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime

@@ -9,7 +9,7 @@ describe('ProductForm', () => {
     })
     const input = wrapper.find('input')
     expect(input.exists()).toBe(true)
-    expect(input.attributes('placeholder')).toContain('Product code')
+    expect(input.attributes('placeholder')).toContain('XXXX')
   })
 
   it('ADD button is disabled when input is empty', () => {
@@ -23,7 +23,7 @@ describe('ProductForm', () => {
     const wrapper = mount(ProductForm, {
       props: { error: null, loading: true },
     })
-    await wrapper.find('input').setValue('ABC123')
+    await wrapper.find('input').setValue('ABCD-1234-EFGH-5678')
     expect(wrapper.find('button').attributes('disabled')).toBeDefined()
   })
 
@@ -31,7 +31,7 @@ describe('ProductForm', () => {
     const wrapper = mount(ProductForm, {
       props: { error: null, loading: false },
     })
-    await wrapper.find('input').setValue('ABC123')
+    await wrapper.find('input').setValue('ABCD-1234-EFGH-5678')
     expect(wrapper.find('button').attributes('disabled')).toBeUndefined()
   })
 
@@ -39,18 +39,18 @@ describe('ProductForm', () => {
     const wrapper = mount(ProductForm, {
       props: { error: null, loading: false },
     })
-    await wrapper.find('input').setValue('ABC123')
+    await wrapper.find('input').setValue('ABCD-1234-EFGH-5678')
     await wrapper.find('button').trigger('click')
 
     expect(wrapper.emitted('add')).toBeTruthy()
-    expect(wrapper.emitted('add')![0]).toEqual(['ABC123'])
+    expect(wrapper.emitted('add')![0]).toEqual(['ABCD-1234-EFGH-5678'])
   })
 
   it('emits "add" event on Enter key', async () => {
     const wrapper = mount(ProductForm, {
       props: { error: null, loading: false },
     })
-    await wrapper.find('input').setValue('ABC123')
+    await wrapper.find('input').setValue('ABCD-1234-EFGH-5678')
     await wrapper.find('input').trigger('keyup.enter')
 
     expect(wrapper.emitted('add')).toBeTruthy()
@@ -60,7 +60,7 @@ describe('ProductForm', () => {
     const wrapper = mount(ProductForm, {
       props: { error: null, loading: false },
     })
-    await wrapper.find('input').setValue('ABC123')
+    await wrapper.find('input').setValue('ABCD-1234-EFGH-5678')
     await wrapper.find('button').trigger('click')
 
     expect((wrapper.find('input').element as HTMLInputElement).value).toBe('')
