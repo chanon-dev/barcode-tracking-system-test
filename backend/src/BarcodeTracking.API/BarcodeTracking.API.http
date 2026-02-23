@@ -1,0 +1,6 @@
+@BarcodeTracking.API_HostAddress = http://localhost:5062
+
+GET {{BarcodeTracking.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
