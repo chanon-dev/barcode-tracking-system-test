@@ -39,6 +39,14 @@ barcode-tracking-system-test/
 └── docs/               # Project documentation
 ```
 
+## Prerequisites
+
+| | Docker | Manual |
+|---|---|---|
+| Docker + Docker Compose | ✅ required | — |
+| .NET SDK 10.0 | — | ✅ required |
+| Node.js `^20.19.0` or `>=22.12.0` | — | ✅ required |
+
 ## Getting Started
 
 ### Method 1: Run via Docker (Recommended)
@@ -97,6 +105,8 @@ Run the Development Server:
 ```bash
 npm run dev
 ```
+
+> **Note:** The `frontend/.env` file already points to `http://localhost:5062` by default. If the backend runs on a different port, update `VITE_API_TARGET` in `.env`.
 
 ## Running Tests
 
