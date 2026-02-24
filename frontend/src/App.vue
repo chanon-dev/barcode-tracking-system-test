@@ -58,7 +58,6 @@ body {
   margin: 0 auto;
   background: #fff;
   border: 2px solid #555;
-  border-top: 20px solid #00a651;
 }
 .app-content {
   padding: 2rem;
